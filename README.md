@@ -33,8 +33,8 @@ The backend is a FastAPI application that processes the video stream and provide
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd CCTV
+git clone https://github.com/BehzadHassan/vanguard.git
+cd vanguard
 
 # Install Python dependencies
 pip install -r requirements.txt
