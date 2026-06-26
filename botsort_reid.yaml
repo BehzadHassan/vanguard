@@ -1,0 +1,28 @@
+# BoT-SORT with ReID Configuration
+# Tuned for CCTV surveillance with heavy occlusions
+
+tracker_type: botsort
+
+# Detection thresholds
+track_high_thresh: 0.3      # Lower = catch more detections in first pass
+track_low_thresh: 0.1       # Very low = recover partially occluded people
+new_track_thresh: 0.4       # Only create new track if fairly confident
+
+# Track persistence
+track_buffer: 150           # Keep lost tracks alive for 150 frames (~5 sec at 30fps)
+                            # Default is 30. This is the KEY setting for re-identification
+                            # after occlusion. A person behind a pillar for 3-4 seconds
+                            # will still match back to their old ID.
+
+# Association thresholds  
+match_thresh: 0.85          # IoU matching threshold (higher = stricter position match)
+proximity_thresh: 0.5       # Camera motion compensation proximity threshold
+appearance_thresh: 0.25     # ReID appearance similarity threshold (lower = more willing to re-match)
+fuse_score: True            # Fuse detection score with motion/IoU for matching
+
+# ReID (Re-Identification) - THE KEY FEATURE
+with_reid: true             # Enable appearance-based re-identification
+model: auto                 # ReID model name/path ("auto" uses default osnet)
+
+# Kalman filter noise
+gmc_method: sparseOptFlow   # Global motion compensation method
